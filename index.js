@@ -1,6 +1,6 @@
 // === Constants ===
 const BASE = "https://fsa-crud-2aa9294fe819.herokuapp.com/api";
-const COHORT = ""; // Make sure to change this!
+const COHORT = "/2604-shara";
 const API = BASE + COHORT;
 
 // === State ===
@@ -28,6 +28,21 @@ async function getParty(id) {
     const result = await response.json();
     selectedParty = result.data;
     render();
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+async function addParty(party) {
+  try {
+    const response = await fetch(API + "/events", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(party),
+    });
+    const result = await response.json();
+    console.debug(result);
+    await getParties();
   } catch (e) {
     console.error(e);
   }
@@ -113,8 +128,8 @@ function GuestList() {
   const $ul = document.createElement("ul");
   const guestsAtParty = guests.filter((guest) =>
     rsvps.find(
-      (rsvp) => rsvp.guestId === guest.id && rsvp.eventId === selectedParty.id
-    )
+      (rsvp) => rsvp.guestId === guest.id && rsvp.eventId === selectedParty.id,
+    ),
   );
 
   // Simple components can also be created anonymously:
