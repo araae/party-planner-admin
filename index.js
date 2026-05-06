@@ -159,6 +159,46 @@ function GuestList() {
   return $ul;
 }
 
+//create <form> element
+//add name, description, date and location
+//make a submit button
+function NewPartyForm() {
+  const $form = document.createElement("form");
+  $form.innerHTML = `
+    <label>
+      Name
+      <input name="name" required />
+    </label>
+    <label>
+      Description
+      <input name="description" required />
+    </label>
+    <label>
+      Date
+      <input name="date" type="date" required />
+    </label>
+    <label>
+      Location
+      <input name="location" required />
+    </label>
+    <button>Add party</button>
+  `;
+
+  $form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData($form);
+    const party = {
+      name: data.get("name"),
+      description: data.get("description"),
+      date: data.get("date"),
+      location: data.get("location"),
+    };
+    addParty(party);
+  });
+
+  return $form;
+}
+
 // === Render ===
 function render() {
   const $app = document.querySelector("#app");
