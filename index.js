@@ -33,6 +33,8 @@ async function getParty(id) {
   }
 }
 
+//POST request to API
+//parse as JSON
 async function addParty(party) {
   try {
     const response = await fetch(API + "/events", {
@@ -42,6 +44,20 @@ async function addParty(party) {
     });
     const result = await response.json();
     console.debug(result);
+    await getParties();
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+//delete request to API
+//set selectedparty to null
+async function removeParty(id) {
+  try {
+    await fetch(API + "/events/" + id, {
+      method: "DELETE",
+    });
+    selectedParty = null;
     await getParties();
   } catch (e) {
     console.error(e);
