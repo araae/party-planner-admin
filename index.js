@@ -116,7 +116,7 @@ function PartyList() {
   return $ul;
 }
 
-/** Detailed information about the selected party */
+//add a delete button function
 function SelectedParty() {
   if (!selectedParty) {
     const $p = document.createElement("p");
@@ -133,8 +133,14 @@ function SelectedParty() {
     <address>${selectedParty.location}</address>
     <p>${selectedParty.description}</p>
     <GuestList></GuestList>
+    <button>Delete party</button>
   `;
   $party.querySelector("GuestList").replaceWith(GuestList());
+
+  const $button = $party.querySelector("button");
+  $button.addEventListener("click", () => {
+    removeParty(selectedParty.id);
+  });
 
   return $party;
 }
